@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boiler AI Controller - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Boiler AI Controller</h1>
+            <div class="status-indicator" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span id="statusText">Connessione...</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Dashboard Cards -->
+            <div class="dashboard-grid">
+                <!-- Temperatura Corrente -->
+                <div class="card temperature-card">
+                    <div class="card-header">
+                        <h2>Temperatura Corrente</h2>
+                        <span class="card-icon">🌡️</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="temperature-display" id="currentTemp">
+                            <span class="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="temp-status" id="tempStatus">Nessun dato</div>
+                    </div>
+                </div>
+
+                <!-- Setpoint Target -->
+                <div class="card setpoint-card">
+                    <div class="card-header">
+                        <h2>Temperatura Target</h2>
+                        <span class="card-icon">🎯</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="temperature-display" id="targetTemp">
+                            <span class="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="temp-diff" id="tempDiff">--</div>
+                    </div>
+                </div>
+
+                <!-- Stato Caldaia -->
+                <div class="card status-card">
+                    <div class="card-header">
+                        <h2>Stato Sistema</h2>
+                        <span class="card-icon">⚙️</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="status-badge" id="boilerStatus">Unknown</div>
+                        <div class="mode-badge" id="systemMode">--</div>
+                        <div class="last-update" id="lastUpdate">--</div>
+                    </div>
+                </div>
+
+                <!-- Controlli -->
+                <div class="card control-card">
+                    <div class="card-header">
+                        <h2>Controllo Manuale</h2>
+                        <span class="card-icon">🎛️</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="control-group">
+                            <label for="tempSlider">Temperatura Target (°C)</label>
+                            <div class="slider-container">
+                                <input type="range" id="tempSlider" min="40" max="65" step="0.5" value="50">
+                                <div class="slider-labels">
+                                    <span>40°C</span>
+                                    <span id="sliderValue">50.0°C</span>
+                                    <span>65°C</span>
+                                </div>
+                            </div>
+                            <button id="setTempBtn" class="btn-primary">Imposta Temperatura</button>
+                        </div>
+                        <div class="message" id="controlMessage"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafico Temperatura -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h2>Andamento Temperatura</h2>
+                    <span class="card-icon">📊</span>
+                </div>
+                <div class="card-body">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

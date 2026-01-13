@@ -1,0 +1,6 @@
+paho-mqtt>=1.6.1
+python-dotenv>=1.0.0
+amqtt>=0.10.1
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0

@@ -1,0 +1,35 @@
+flowchart TD
+    subgraph Hardware Area
+        Boiler[Caldaia / Simulatore]
+        MQTT[Broker MQTT]
+    end
+
+    subgraph Logic Area
+        Main[Main Controller Loop]
+        State["Stato Interno (Memory)"]
+        LLM[Client Ollama (LLM)]
+        Safety[Safety Monitor]
+    end
+
+    %% Data Flow
+    Boiler -->|Pubblica Dati (Temp, Status)| MQTT
+    MQTT -->|Notifica Nuovi Dati| Main
+    Main -->|Aggiorna| State
+    
+    %% Decision Loop
+    State -->|Dati Completi?| Main
+    Main -->|Invia Stato JSON| LLM
+    LLM -->|Richiede Decisione| OllamaBackend((Ollama Model))
+    OllamaBackend -->|Risposta JSON| LLM
+    LLM -->|Restituisce Decisione| Main
+    
+    %% Safety Check
+    Main -->|Valida Decisione| Safety
+    Safety -->|Check Min/Max Temp| Check{Sicuro?}
+    
+    Check -->|NO| Block[Blocca & Logga Errore]
+    Check -->|SI| Approve[Approva Comando]
+    
+    %% Action
+    Approve -->|Pubblica Comando| MQTT
+    MQTT -->|Invia Comando| Boiler
